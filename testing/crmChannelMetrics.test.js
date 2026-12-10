@@ -21,10 +21,22 @@ test('separa central, individuales y teléfono sin identificar', () => {
   assert.deepEqual(result.individualByPhone.map(p => p.phoneId), ['22222222']);
 });
 
-test('sin número central no clasifica equivocadamente contactos individuales', () => {
+test('los números individuales funcionan sin número central', () => {
   const result = buildCrmChannelMetrics(records, '', ['22222222']);
+  assert.equal(result.configured, true);
+  assert.equal(result.centralConfigured, false);
+  assert.equal(result.individualConfigured, true);
+  assert.equal(result.central, null);
+  assert.equal(result.individual.opportunities, 2);
+  assert.equal(result.unidentified.opportunities, 2);
+  assert.deepEqual(result.individualPhoneIds, ['22222222']);
+});
+
+test('un canal no configurado no devuelve contadores cero', () => {
+  const result = buildCrmChannelMetrics(records, '', []);
   assert.equal(result.configured, false);
-  assert.equal(result.individual.opportunities, 0);
+  assert.equal(result.central, null);
+  assert.equal(result.individual, null);
   assert.equal(result.unidentified.opportunities, 4);
 });
 

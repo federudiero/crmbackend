@@ -210,6 +210,25 @@ test("solo vendedores autenticados pueden ejecutar atención humana del chat cen
   assert.equal(can(null), false);
 });
 
+test("las métricas individuales solo incluyen conexiones verificadas y autorizadas", () => {
+  const actor = { uid: "seller-1", email: "seller@example.com", isAdmin: false };
+  const rows = [
+    { waPhoneId: "11111111", mode: "coexistence", isOnBizApp: true, status: "connected", active: true, verifiedAt: "2026-12-01", ownerUid: "seller-1", owner: "seller@example.com" },
+    { waPhoneId: "22222222", mode: "coexistence", isOnBizApp: true, status: "connected", active: true, verifiedAt: "2026-12-01", ownerUid: "seller-2", owner: "other@example.com" },
+    { waPhoneId: "33333333", mode: "coexistence", isOnBizApp: true, status: "connected", active: true, verifiedAt: "2026-12-01", ownerUid: "seller-2", allowedUids: ["seller-1"] },
+    { waPhoneId: "44444444", mode: "coexistence", isOnBizApp: true, status: "disconnected", active: false, verifiedAt: "2026-12-01", ownerUid: "seller-1" },
+    { waPhoneId: "55555555", mode: "coexistence", isOnBizApp: true, status: "connected", active: true, ownerUid: "seller-1" },
+  ];
+  assert.deepEqual(crmInternals.getAuthorizedIndividualPhoneIds(actor, rows), ["11111111", "33333333"]);
+  assert.deepEqual(crmInternals.getAuthorizedIndividualPhoneIds({ ...actor, isAdmin: true }, rows), ["11111111", "22222222", "33333333"]);
+});
+
+test("el número central nunca se reutiliza como canal individual", () => {
+  const actor = { uid: "seller-1", email: "seller@example.com", isAdmin: false };
+  const rows = [{ waPhoneId: "11111111", mode: "coexistence", status: "connected", active: true, verifiedAt: "2026-12-01", ownerUid: "seller-1" }];
+  assert.deepEqual(crmInternals.getAuthorizedIndividualPhoneIds(actor, rows, "11111111"), []);
+});
+
 test("resuelve repartidor sin modificar la precedencia de administrador o vendedor", () => {
   const resolve = crmInternals.resolveCrmRole;
   assert.equal(resolve({ isAdmin: true, claimRole: "repartidor", profileRole: "repartidor" }), "admin");

@@ -22,14 +22,17 @@ test('separación por número receptor y evidencia de atribución real', () => {
   assert.equal(result.metrics.attributedLeads, 2);
 });
 
-test('sin número central configurado no se adivina el canal', () => {
+test('los números individuales registrados se atribuyen sin número central', () => {
   const result = buildMarketingPerformance({
     contacts: [{ id: 'a', phone: '5493511111111', wabaPhoneId: '222222222' }],
     channelConfig: { individualPhoneIds: ['222222222'] },
   });
-  assert.equal(result.channelAttribution.configured, false);
-  assert.equal(result.channelAttribution.unidentified.leads, 1);
-  assert.equal(result.channelAttribution.individual.leads, 0);
+  assert.equal(result.channelAttribution.configured, true);
+  assert.equal(result.channelAttribution.centralConfigured, false);
+  assert.equal(result.channelAttribution.individualConfigured, true);
+  assert.equal(result.channelAttribution.central, null);
+  assert.equal(result.channelAttribution.unidentified.leads, 0);
+  assert.equal(result.channelAttribution.individual.leads, 1);
 });
 
 test('los filtros por anuncio se aplican también al desglose por canal', () => {

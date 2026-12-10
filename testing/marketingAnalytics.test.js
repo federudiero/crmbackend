@@ -174,12 +174,13 @@ test("Publicidad: separa central, vendedor registrado y números no identificado
   assert.equal(result.metrics.attributedLeads, 2);
 });
 
-test("Publicidad: sin central configurado no atribuye oportunidades a vendedores", () => {
+test("Publicidad: el canal individual registrado funciona sin central", () => {
   const result = buildMarketingPerformance({
     contacts: [{ id: "a", phone: "5493510000001", wabaPhoneId: "222222222" }],
     channelConfig: { individualPhoneIds: ["222222222"] },
   });
-  assert.equal(result.channelAttribution.configured, false);
-  assert.equal(result.channelAttribution.individual.leads, 0);
-  assert.equal(result.channelAttribution.unidentified.leads, 1);
+  assert.equal(result.channelAttribution.configured, true);
+  assert.equal(result.channelAttribution.central, null);
+  assert.equal(result.channelAttribution.individual.leads, 1);
+  assert.equal(result.channelAttribution.unidentified.leads, 0);
 });
