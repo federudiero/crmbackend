@@ -41,7 +41,7 @@ function harness({ metaOverrides = {}, storeOverrides = {} } = {}) {
   const metaClient = {
     exchangeCode: async (code) => { calls.push(["exchange", code]); return "server-only-token"; },
     verifyPhone: async (input) => { calls.push(["verify", input]); return { id: input.phoneId, display_phone_number: "5493534000000", verified_name: "Comercio", quality_rating: "GREEN" }; },
-    subscribe: async (input) => { calls.push(["subscribe", input]); return { success: true }; },
+    subscribe: async (input) => { calls.push(["subscribe", input]); return { success: true, confirmed: true }; },
     ...metaOverrides,
   };
   const service = createCoexistenceService({ store, metaClient, env, now: () => Date.parse("2026-11-24T15:00:00Z"), random: () => sessionId });
@@ -82,6 +82,39 @@ test("propaga código vencido y número ya asociado sin guardar una conexión", 
   const linked = harness({ storeOverrides: { assertConnectionAvailable: async () => { throw Object.assign(new Error("linked"), { code: "PHONE_ALREADY_LINKED", statusCode: 409 }); } } });
   await assert.rejects(linked.service.complete(actor, payload()), (error) => error.code === "PHONE_ALREADY_LINKED");
   assert.equal(linked.calls.some((item) => item[0] === "subscribe"), false);
+});
+
+test("no guarda la conexión si Meta no confirma la suscripción a webhooks", async () => {
+  const unconfirmed = harness({
+    metaOverrides: {
+      subscribe: async () => ({ success: true, confirmed: false }),
+    },
+  });
+  await assert.rejects(
+    unconfirmed.service.complete(actor, payload()),
+    (error) => error.code === "WEBHOOK_SUBSCRIPTION_UNCONFIRMED"
+  );
+  assert.equal(unconfirmed.calls.some((item) => item[0] === "saveConnection"), false);
+});
+
+test("confirma por lectura que la app quedó suscripta al WABA", async () => {
+  const requests = [];
+  const metaClient = coexistenceInternals.createMetaClient({
+    env,
+    fetchImpl: async (url, options = {}) => {
+      requests.push({ url: String(url), method: options.method || "GET" });
+      return {
+        ok: true,
+        json: async () => options.method === "POST"
+          ? { success: true }
+          : { data: [{ id: env.META_APP_ID }] },
+      };
+    },
+  });
+  const result = await metaClient.subscribe({ token: "ephemeral-token", wabaId: "11111111" });
+  assert.deepEqual(result, { success: true, confirmed: true });
+  assert.deepEqual(requests.map((item) => item.method), ["POST", "GET"]);
+  assert.match(requests[1].url, /subscribed_apps\?fields=id&limit=100$/);
 });
 
 test("la baja queda pendiente de la acción oficial en WhatsApp Business", async () => {
