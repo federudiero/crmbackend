@@ -478,8 +478,14 @@ export default async function handler(req, res) {
     const { processStatisticsOnly } = await import('../lib/waStatisticsOnly.js');
     await processStatisticsOnly(body);
     try {
-      const { processChatbotWebhook } = await import('../lib/chatbotRuntime.js');
-      await processChatbotWebhook(body);
+      // El filtro aplica exclusivamente a la copia entregada al chatbot. El body
+      // completo ya fue procesado por estadísticas y conserva los demás canales.
+      const { filterChatbotWebhook } = await import('../lib/chatbotWebhookFilter.js');
+      const chatbotBody = filterChatbotWebhook(body, process.env.CHATBOT_ALLOWED_PHONE_IDS);
+      if (chatbotBody.entry.length > 0) {
+        const { processChatbotWebhook } = await import('../lib/chatbotRuntime.js');
+        await processChatbotWebhook(chatbotBody);
+      }
     } catch (chatbotError) {
       // El runtime está aislado de estadísticas: un fallo nunca fuerza reintentos
       // del webhook ni duplica atribución comercial.

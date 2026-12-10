@@ -18,5 +18,10 @@ build/
 
 # NUNCA subir claves
 *.json
+# Artefactos comerciales sin credenciales necesarios para reproducir la reparación Hogarcril.
+!data/hogarcril_2026_catalog.json
+!data/hogarcril_2026_real_catalog_snapshot.json
+!hogarcril_bot_preview.json
+!hogarcril_flow_update_preview.json
 # o si preferís solo ese archivo:
 # crmsistem-d3009-firebase-adminsdk-fbsvc-993e9a84c3.json

@@ -151,3 +151,35 @@ test("Etapa 5: costos, formularios y resultados por anuncio son verificables", (
   assert.equal(item.metaResults[0].value, 4);
   assert.equal(result.attributedContacts[0].adId, "123");
 });
+
+
+test("Publicidad: separa central, vendedor registrado y números no identificados sin inventar atribución", () => {
+  const result = buildMarketingPerformance({
+    contacts: [
+      { id: "central", phone: "5493510000001", wabaPhoneId: "111111111", firstReferral: { source_id: "123" }, crmOutcome: "Vendido" },
+      { id: "seller", phone: "5493510000002", wabaPhoneId: "222222222", firstReferral: { source_id: "999" }, crmQualification: "Calificado" },
+      { id: "unknown", phone: "5493510000003", wabaPhoneId: "333333333", firstReferral: { source_id: "123" } },
+    ],
+    ads: [ad],
+    channelConfig: { centralPhoneId: "111111111", individualPhoneIds: ["222222222"] },
+  });
+  assert.equal(result.channelAttribution.central.leads, 1);
+  assert.equal(result.channelAttribution.central.attributed, 1);
+  assert.equal(result.channelAttribution.central.sold, 1);
+  assert.equal(result.channelAttribution.individual.leads, 1);
+  assert.equal(result.channelAttribution.individual.attributed, 0);
+  assert.equal(result.channelAttribution.individual.qualified, 1);
+  assert.equal(result.channelAttribution.unidentified.leads, 1);
+  assert.equal(result.channelAttribution.unidentified.attributed, 1);
+  assert.equal(result.metrics.attributedLeads, 2);
+});
+
+test("Publicidad: sin central configurado no atribuye oportunidades a vendedores", () => {
+  const result = buildMarketingPerformance({
+    contacts: [{ id: "a", phone: "5493510000001", wabaPhoneId: "222222222" }],
+    channelConfig: { individualPhoneIds: ["222222222"] },
+  });
+  assert.equal(result.channelAttribution.configured, false);
+  assert.equal(result.channelAttribution.individual.leads, 0);
+  assert.equal(result.channelAttribution.unidentified.leads, 1);
+});

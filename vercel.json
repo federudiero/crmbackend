@@ -8,6 +8,9 @@
     },
     "api/index.js": {
       "maxDuration": 60
+    },
+    "api/catalogImport.js": {
+      "maxDuration": 60
     }
   },
   "rewrites": [
@@ -34,6 +37,10 @@
     {
       "source": "/api/inventory",
       "destination": "/api/index?__crmInternalRoute=inventory"
+    },
+    {
+      "source": "/api/orderManagement",
+      "destination": "/api/index?__crmInternalRoute=orderManagement"
     },
     {
       "source": "/api/notifyInbound",

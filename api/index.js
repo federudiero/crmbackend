@@ -8,6 +8,7 @@ const handlers = Object.freeze({
   "debugEnv": () => import("../handlers/debugEnv.js"),
   "handleExpiredMedia": () => import("../handlers/handleExpiredMedia.js"),
   "inventory": () => import("../handlers/inventory.js"),
+  "orderManagement": () => import("../handlers/orderManagement.js"),
   "notifyInbound": () => import("../handlers/notifyInbound.js"),
   "purgeConversations": () => import("../handlers/purgeConversations.js"),
   "send-template": () => import("../handlers/send-template.js"),

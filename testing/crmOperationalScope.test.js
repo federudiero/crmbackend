@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { resolveOperationalStart, isNewOperationalContact, selectOperationalRows } from '../lib/crmOperationalScope.js';
+const start = new Date('2026-11-20T12:00:00-03:00');
+const old = { id:'old', firstInboundAt:'2026-08-01T12:00:00Z', createdAt:'2026-08-01T12:00:00Z', gestionStatus:'vendido' };
+const returned = { ...old, id:'returned', lastInboundAt:'2026-11-21T12:00:00Z' };
+const fresh = { id:'fresh', firstInboundAt:'2026-11-21T12:00:00Z', createdAt:'2026-11-21T12:00:00Z' };
+const returnedOpportunity = { ...returned, id:'returned-opportunity', opportunityId:'opp_1', opportunityStartedAt:'2026-11-21T12:00:00Z' };
+test('fecha explícita y zona horaria', () => { assert.equal(resolveOperationalStart(start.toISOString()).toISOString(),start.toISOString());assert.equal(resolveOperationalStart('2026-11-20'),null);assert.equal(resolveOperationalStart('basura'),null); });
+test('excluye histórico aunque haya nueva actividad',()=>{assert.equal(isNewOperationalContact(returned,start),false);assert.deepEqual(selectOperationalRows([old,returned,fresh],{start}).map(x=>x.id),['fresh']);});
+test('incluye el ciclo nuevo de un cliente histórico por identidad de oportunidad',()=>{assert.equal(isNewOperationalContact(returnedOpportunity,start),true);assert.deepEqual(selectOperationalRows([old,returnedOpportunity],{start}).map(x=>x.id),['returned-opportunity']);});
+test('histórico se conserva separado para admins',()=>{assert.deepEqual(selectOperationalRows([old,returned,fresh],{start,scope:'historical',isAdmin:true}).map(x=>x.id),['old','returned']);});
+test('sin corte no hereda métricas antiguas',()=>{assert.deepEqual(selectOperationalRows([old,fresh],{}),[]);});
+test('el vendedor no puede solicitar vista histórica',()=>{assert.throws(()=>selectOperationalRows([old],{start,scope:'historical',isAdmin:false}),{statusCode:403});});

@@ -1,0 +1,292 @@
+{
+  "name": "Hogarcril minorista Córdoba 2026 (referencia PDF)",
+  "region": "Córdoba",
+  "priceType": "minorista",
+  "currency": "ARS",
+  "active": true,
+  "products": [
+    {
+      "sku": "HOG-LAT-ECO-20",
+      "name": "Látex Económico",
+      "presentation": "20 L",
+      "price": 28000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-LAT-ECO-10",
+      "name": "Látex Económico",
+      "presentation": "10 L",
+      "price": 16000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-LAT-PRE-20",
+      "name": "Látex Premium",
+      "presentation": "20 L",
+      "price": 34000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-LAT-PRE-10",
+      "name": "Látex Premium",
+      "presentation": "10 L",
+      "price": 18000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-LAT-LAV-20",
+      "name": "Látex Lavable",
+      "presentation": "20 L",
+      "price": 37000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-LAT-LAV-10",
+      "name": "Látex Lavable",
+      "presentation": "10 L",
+      "price": 25000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-LAT-SUP-20",
+      "name": "Látex Superior",
+      "presentation": "20 L",
+      "price": 52000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-LAT-SUP-10",
+      "name": "Látex Superior",
+      "presentation": "10 L",
+      "price": 32000,
+      "category": "Látex blanco",
+      "active": true
+    },
+    {
+      "sku": "HOG-MEM-LIQ-20",
+      "name": "Membrana Líquida",
+      "presentation": "20 L",
+      "price": 33000,
+      "category": "Membranas",
+      "active": true
+    },
+    {
+      "sku": "HOG-MEM-LIQ-10",
+      "name": "Membrana Líquida",
+      "presentation": "10 L",
+      "price": 18000,
+      "category": "Membranas",
+      "active": true
+    },
+    {
+      "sku": "HOG-MEM-PAS-20",
+      "name": "Membrana en Pasta",
+      "presentation": "20 L",
+      "price": 39000,
+      "category": "Membranas",
+      "active": true
+    },
+    {
+      "sku": "HOG-MEM-PAS-10",
+      "name": "Membrana en Pasta",
+      "presentation": "10 L",
+      "price": 25000,
+      "category": "Membranas",
+      "active": true
+    },
+    {
+      "sku": "HOG-MEM-POL-20",
+      "name": "Membrana Poliuretánica",
+      "presentation": "20 L",
+      "price": 62000,
+      "category": "Membranas",
+      "active": true
+    },
+    {
+      "sku": "HOG-MEM-CAU-20",
+      "name": "Membrana de Caucho",
+      "presentation": "20 L",
+      "price": 62000,
+      "category": "Membranas",
+      "active": true
+    },
+    {
+      "sku": "HOG-COL-20",
+      "name": "Látex Color",
+      "presentation": "20 L",
+      "price": 65000,
+      "category": "Látex color",
+      "active": true
+    },
+    {
+      "sku": "HOG-COL-10",
+      "name": "Látex Color",
+      "presentation": "10 L",
+      "price": 41000,
+      "category": "Látex color",
+      "active": true
+    },
+    {
+      "sku": "HOG-COL-4",
+      "name": "Látex Color",
+      "presentation": "4 L",
+      "price": 28000,
+      "category": "Látex color",
+      "active": true
+    },
+    {
+      "sku": "HOG-ENT-UNI",
+      "name": "Entonadores",
+      "presentation": "Unidad",
+      "price": 2500,
+      "category": "Entonadores",
+      "active": true
+    },
+    {
+      "sku": "HOG-CMB-ECO-ROL",
+      "name": "Combo Látex Eco y Rodillo",
+      "presentation": "Combo",
+      "price": 29500,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Látex Eco",
+        "Rodillo"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-ECO-ROL-END",
+      "name": "Combo Látex Eco Rodillo Enduido",
+      "presentation": "Combo",
+      "price": 31500,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Látex Eco",
+        "Rodillo",
+        "Enduido"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-ECO-ROL-END-SEL",
+      "name": "Combo Látex Eco Rodillo Enduido Sellador",
+      "presentation": "Combo",
+      "price": 34000,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Látex Eco",
+        "Rodillo",
+        "Enduido",
+        "Sellador"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-PRE-ROL-END",
+      "name": "Combo Látex Premium Rodillo Enduido",
+      "presentation": "Combo",
+      "price": 38000,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Látex Premium",
+        "Rodillo",
+        "Enduido"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-LAV-ROL-END",
+      "name": "Combo Látex Lavable Rodillo Enduido",
+      "presentation": "Combo",
+      "price": 42000,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Látex Lavable",
+        "Rodillo",
+        "Enduido"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-POL-ROL-VEN",
+      "name": "Combo Membrana Poliuretánica Rodillo Venda",
+      "presentation": "Combo",
+      "price": 65000,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Membrana Poliuretánica",
+        "Rodillo",
+        "Venda"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-CAU-ROL",
+      "name": "Combo Membrana de Caucho y Rodillo",
+      "presentation": "Combo",
+      "price": 65000,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Membrana de Caucho",
+        "Rodillo"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-LIQ-ROL-VEN",
+      "name": "Combo Membrana Líquida Rodillo Venda",
+      "presentation": "Combo",
+      "price": 40000,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Membrana Líquida",
+        "Rodillo",
+        "Venda"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-PAS-ROL-VEN",
+      "name": "Combo Membrana en Pasta Rodillo Venda",
+      "presentation": "Combo",
+      "price": 42500,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Membrana en Pasta",
+        "Rodillo",
+        "Venda"
+      ]
+    },
+    {
+      "sku": "HOG-CMB-SUP-ROL-END",
+      "name": "Combo Látex Superior Rodillo Enduido",
+      "presentation": "Combo",
+      "price": 55000,
+      "category": "Combos",
+      "active": true,
+      "isCombo": true,
+      "comboComponents": [
+        "Látex Superior",
+        "Rodillo",
+        "Enduido"
+      ]
+    }
+  ]
+}

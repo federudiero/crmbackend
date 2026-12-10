@@ -32,10 +32,14 @@ test("solo una confirmación explícita marca pedido y deriva a humano", () => {
 });
 
 test("modificar reinicia preguntas y no registra confirmación", () => {
-  const result = simulateFlow(flow(), ["a", "María", "modificar_datos"]);
-  assert.equal(result.state.currentQuestionId, "producto");
-  assert.deepEqual(result.state.answers, {});
-  assert.notEqual(result.state.orderConfirmed, true);
+  const definition = validateFlowDefinition(flow()).flow;
+  let state = simulateFlow(definition, ["a", "María"]).state;
+  state.catalogEstimate = { subtotal: 12345 };
+  state = advanceSimulation(definition, state, "modificar_datos");
+  assert.equal(state.currentQuestionId, "producto");
+  assert.deepEqual(state.answers, {});
+  assert.equal(Object.hasOwn(state, "catalogEstimate"), false);
+  assert.notEqual(state.orderConfirmed, true);
 });
 
 test("pedir asesor desde cualquier paso deriva sin confirmar pedido", () => {

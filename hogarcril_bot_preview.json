@@ -1,0 +1,1489 @@
+{
+  "catalog": {
+    "id": "aDOwlvPLnav16WlqJxhN",
+    "name": "Hogarcril minorista Córdoba 2026",
+    "region": "Córdoba",
+    "priceType": "minorista",
+    "currency": "ARS",
+    "active": true,
+    "source": "Lectura administrativa autorizada del catálogo existente; 2026-11-26",
+    "products": [
+      {
+        "sku": "LATEX-ECO-20",
+        "name": "Látex Económico",
+        "presentation": "20 L",
+        "price": 28000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-ECO-10",
+        "name": "Látex Económico",
+        "presentation": "10 L",
+        "price": 16000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-PREMIUM-20",
+        "name": "Látex Premium",
+        "presentation": "20 L",
+        "price": 34000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-PREMIUM-10",
+        "name": "Látex Premium",
+        "presentation": "10 L",
+        "price": 18000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-LAVABLE-20",
+        "name": "Látex Lavable",
+        "presentation": "20 L",
+        "price": 37000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-LAVABLE-10",
+        "name": "Látex Lavable",
+        "presentation": "10 L",
+        "price": 25000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-SUPERIOR-20",
+        "name": "Látex Superior",
+        "presentation": "20 L",
+        "price": 52000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-SUPERIOR-10",
+        "name": "Látex Superior",
+        "presentation": "10 L",
+        "price": 32000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-COLOR-20",
+        "name": "Látex Color",
+        "presentation": "20 L",
+        "price": 65000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-COLOR-10",
+        "name": "Látex Color",
+        "presentation": "10 L",
+        "price": 41000,
+        "active": true
+      },
+      {
+        "sku": "LATEX-COLOR-4",
+        "name": "Látex Color",
+        "presentation": "4 L",
+        "price": 28000,
+        "active": true
+      },
+      {
+        "sku": "MEM-LIQ-20",
+        "name": "Membrana Líquida",
+        "presentation": "20 L",
+        "price": 33000,
+        "active": true
+      },
+      {
+        "sku": "MEM-LIQ-10",
+        "name": "Membrana Líquida",
+        "presentation": "10 L",
+        "price": 18000,
+        "active": true
+      },
+      {
+        "sku": "MEM-PASTA-20",
+        "name": "Membrana en Pasta",
+        "presentation": "20 L",
+        "price": 39000,
+        "active": true
+      },
+      {
+        "sku": "MEM-PASTA-10",
+        "name": "Membrana en Pasta",
+        "presentation": "10 L",
+        "price": 25000,
+        "active": true
+      },
+      {
+        "sku": "MEM-POLI-20",
+        "name": "Membrana Poliuretánica",
+        "presentation": "20 L",
+        "price": 62000,
+        "active": true
+      },
+      {
+        "sku": "MEM-CAUCHO-20",
+        "name": "Membrana de Caucho",
+        "presentation": "20 L",
+        "price": 62000,
+        "active": true
+      },
+      {
+        "sku": "ENTONADOR",
+        "name": "Entonador",
+        "presentation": "Unidad",
+        "price": 2500,
+        "active": true
+      },
+      {
+        "sku": "COMBO-ECO-RODILLO",
+        "name": "Combo Látex Eco y rodillo",
+        "presentation": "Combo",
+        "price": 29500,
+        "active": true
+      },
+      {
+        "sku": "COMBO-ECO-RODILLO-ENDUIDO",
+        "name": "Combo Látex Eco, rodillo y enduido",
+        "presentation": "Combo",
+        "price": 31500,
+        "active": true
+      },
+      {
+        "sku": "COMBO-ECO-COMPLETO",
+        "name": "Combo Látex Eco, rodillo, enduido y sellador",
+        "presentation": "Combo",
+        "price": 34000,
+        "active": true
+      },
+      {
+        "sku": "COMBO-PREMIUM",
+        "name": "Combo Látex Premium, rodillo y enduido",
+        "presentation": "Combo",
+        "price": 38000,
+        "active": true
+      },
+      {
+        "sku": "COMBO-LAVABLE",
+        "name": "Combo Látex Lavable, rodillo y enduido",
+        "presentation": "Combo",
+        "price": 42000,
+        "active": true
+      },
+      {
+        "sku": "COMBO-SUPERIOR",
+        "name": "Combo Látex Superior, rodillo y enduido",
+        "presentation": "Combo",
+        "price": 55000,
+        "active": true
+      },
+      {
+        "sku": "COMBO-MEM-LIQ",
+        "name": "Combo Membrana Líquida, rodillo y venda",
+        "presentation": "Combo",
+        "price": 40000,
+        "active": true
+      },
+      {
+        "sku": "COMBO-MEM-PASTA",
+        "name": "Combo Membrana en Pasta, rodillo y venda",
+        "presentation": "Combo",
+        "price": 42500,
+        "active": true
+      },
+      {
+        "sku": "COMBO-MEM-POLI",
+        "name": "Combo Membrana Poliuretánica, rodillo y venda",
+        "presentation": "Combo",
+        "price": 65000,
+        "active": true
+      },
+      {
+        "sku": "COMBO-MEM-CAUCHO",
+        "name": "Combo Membrana de Caucho y rodillo",
+        "presentation": "Combo",
+        "price": 65000,
+        "active": true
+      }
+    ]
+  },
+  "flow": {
+    "schemaVersion": 1,
+    "id": "7FR9mJIlSefYsNpY2m0k",
+    "name": "Hogarcril Córdoba 2026 - Asistente comercial",
+    "description": "Venta asistida con hasta 3 productos del catálogo Hogarcril minorista Córdoba 2026. Precios dinámicos; stock, envío y condiciones sujetos a verificación.",
+    "welcomeMessage": "¡Hola! Soy el asistente comercial de Hogarcril Córdoba. Te ayudo a elegir hasta tres productos y preparar una cotización estimada. También podés pedir un vendedor.",
+    "closingMessage": "Gracias. Registramos tu solicitud y un vendedor verificará disponibilidad, envío y condiciones antes de coordinar el pedido.",
+    "invalidMessage": "No pude interpretar tu respuesta. Elegí una opción o escribí 'asesor' para solicitar atención humana.",
+    "maxAttempts": 3,
+    "startQuestionId": "categoria_1",
+    "catalogQuote": {
+      "enabled": true,
+      "skuAnswerKey": null,
+      "skuAnswerKeys": [],
+      "quantityAnswerKey": null,
+      "items": [
+        {
+          "skuAnswerKeys": [
+            "sku_blancos_1",
+            "sku_colores_1",
+            "sku_membranas_1",
+            "sku_entonadores_1",
+            "sku_combos_1"
+          ],
+          "skuAnswerKey": null,
+          "quantityAnswerKey": "cantidad_1"
+        },
+        {
+          "skuAnswerKeys": [
+            "sku_blancos_2",
+            "sku_colores_2",
+            "sku_membranas_2",
+            "sku_entonadores_2",
+            "sku_combos_2"
+          ],
+          "skuAnswerKey": null,
+          "quantityAnswerKey": "cantidad_2"
+        },
+        {
+          "skuAnswerKeys": [
+            "sku_blancos_3",
+            "sku_colores_3",
+            "sku_membranas_3",
+            "sku_entonadores_3",
+            "sku_combos_3"
+          ],
+          "skuAnswerKey": null,
+          "quantityAnswerKey": "cantidad_3"
+        }
+      ]
+    },
+    "confirmation": {
+      "enabled": true,
+      "prompt": "Revisá los productos, cantidades, precios y datos. ¿Confirmás la solicitud? Stock, envío y condiciones quedan sujetos a verificación del vendedor.",
+      "confirmLabel": "Confirmar datos",
+      "editLabel": "Modificar datos"
+    },
+    "transfer": {
+      "onComplete": true,
+      "humanKeywords": [
+        "asesor",
+        "asesora",
+        "vendedor",
+        "vendedora",
+        "humano",
+        "humana",
+        "persona",
+        "hablar con alguien"
+      ],
+      "message": "Tu solicitud pasó al equipo comercial para verificar los detalles y continuar la coordinación."
+    },
+    "questions": [
+      {
+        "id": "categoria_1",
+        "key": "categoria_1",
+        "prompt": "Producto 1: ¿qué tipo buscás?",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "cat_1_0",
+            "label": "Látex blancos",
+            "value": "blancos",
+            "nextQuestionId": "sku_blancos_1"
+          },
+          {
+            "id": "cat_1_1",
+            "label": "Látex color",
+            "value": "colores",
+            "nextQuestionId": "sku_colores_1"
+          },
+          {
+            "id": "cat_1_2",
+            "label": "Membranas",
+            "value": "membranas",
+            "nextQuestionId": "sku_membranas_1"
+          },
+          {
+            "id": "cat_1_3",
+            "label": "Entonadores",
+            "value": "entonadores",
+            "nextQuestionId": "sku_entonadores_1"
+          },
+          {
+            "id": "cat_1_4",
+            "label": "Combos",
+            "value": "combos",
+            "nextQuestionId": "sku_combos_1"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_blancos_1",
+        "key": "sku_blancos_1",
+        "prompt": "Elegí el producto de Látex blancos.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_1_blancos_1",
+            "label": "Látex Económico 20 L",
+            "value": "LATEX-ECO-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_blancos_2",
+            "label": "Látex Económico 10 L",
+            "value": "LATEX-ECO-10",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_blancos_3",
+            "label": "Látex Premium 20 L",
+            "value": "LATEX-PREMIUM-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_blancos_4",
+            "label": "Látex Premium 10 L",
+            "value": "LATEX-PREMIUM-10",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_blancos_5",
+            "label": "Látex Lavable 20 L",
+            "value": "LATEX-LAVABLE-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_blancos_6",
+            "label": "Látex Lavable 10 L",
+            "value": "LATEX-LAVABLE-10",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_blancos_7",
+            "label": "Látex Superior 20 L",
+            "value": "LATEX-SUPERIOR-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_blancos_8",
+            "label": "Látex Superior 10 L",
+            "value": "LATEX-SUPERIOR-10",
+            "nextQuestionId": "cantidad_1"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_colores_1",
+        "key": "sku_colores_1",
+        "prompt": "Elegí el producto de Látex color.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_1_colores_1",
+            "label": "Látex Color 20 L",
+            "value": "LATEX-COLOR-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_colores_2",
+            "label": "Látex Color 10 L",
+            "value": "LATEX-COLOR-10",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_colores_3",
+            "label": "Látex Color 4 L",
+            "value": "LATEX-COLOR-4",
+            "nextQuestionId": "cantidad_1"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_membranas_1",
+        "key": "sku_membranas_1",
+        "prompt": "Elegí el producto de Membranas.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_1_membranas_1",
+            "label": "Membrana Líquida 20 L",
+            "value": "MEM-LIQ-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_membranas_2",
+            "label": "Membrana Líquida 10 L",
+            "value": "MEM-LIQ-10",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_membranas_3",
+            "label": "Membrana en Pasta 20 L",
+            "value": "MEM-PASTA-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_membranas_4",
+            "label": "Membrana en Pasta 10 L",
+            "value": "MEM-PASTA-10",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_membranas_5",
+            "label": "Mem. Poliuretánica 20 L",
+            "value": "MEM-POLI-20",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_membranas_6",
+            "label": "Membrana de Caucho 20 L",
+            "value": "MEM-CAUCHO-20",
+            "nextQuestionId": "cantidad_1"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_entonadores_1",
+        "key": "sku_entonadores_1",
+        "prompt": "Elegí el producto de Entonadores.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_1_entonadores_1",
+            "label": "Entonador Unidad",
+            "value": "ENTONADOR",
+            "nextQuestionId": "cantidad_1"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_combos_1",
+        "key": "sku_combos_1",
+        "prompt": "Elegí el producto de Combos.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_1_combos_1",
+            "label": "Eco + rodillo",
+            "value": "COMBO-ECO-RODILLO",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_2",
+            "label": "Eco + rodillo + enduido",
+            "value": "COMBO-ECO-RODILLO-ENDUIDO",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_3",
+            "label": "Eco completo",
+            "value": "COMBO-ECO-COMPLETO",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_4",
+            "label": "Premium + kit",
+            "value": "COMBO-PREMIUM",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_5",
+            "label": "Lavable + kit",
+            "value": "COMBO-LAVABLE",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_6",
+            "label": "Superior + kit",
+            "value": "COMBO-SUPERIOR",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_7",
+            "label": "Mem. líquida + kit",
+            "value": "COMBO-MEM-LIQ",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_8",
+            "label": "Mem. pasta + kit",
+            "value": "COMBO-MEM-PASTA",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_9",
+            "label": "Mem. poli + kit",
+            "value": "COMBO-MEM-POLI",
+            "nextQuestionId": "cantidad_1"
+          },
+          {
+            "id": "sku_1_combos_10",
+            "label": "Mem. caucho + rodillo",
+            "value": "COMBO-MEM-CAUCHO",
+            "nextQuestionId": "cantidad_1"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "cantidad_1",
+        "key": "cantidad_1",
+        "prompt": "¿Cuántas unidades del producto 1 necesitás?",
+        "type": "number",
+        "required": true,
+        "invalidMessage": null,
+        "options": [],
+        "validation": {
+          "min": 1,
+          "max": 10000
+        },
+        "branches": [],
+        "nextQuestionId": "agregar_1"
+      },
+      {
+        "id": "agregar_1",
+        "key": "agregar_1",
+        "prompt": "¿Querés agregar otro producto?",
+        "type": "buttons",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "si_1",
+            "label": "Sí",
+            "value": "si",
+            "nextQuestionId": "categoria_2"
+          },
+          {
+            "id": "no_1",
+            "label": "No",
+            "value": "no",
+            "nextQuestionId": "nombre_cliente"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "categoria_2",
+        "key": "categoria_2",
+        "prompt": "Producto 2: ¿qué tipo buscás?",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "cat_2_0",
+            "label": "Látex blancos",
+            "value": "blancos",
+            "nextQuestionId": "sku_blancos_2"
+          },
+          {
+            "id": "cat_2_1",
+            "label": "Látex color",
+            "value": "colores",
+            "nextQuestionId": "sku_colores_2"
+          },
+          {
+            "id": "cat_2_2",
+            "label": "Membranas",
+            "value": "membranas",
+            "nextQuestionId": "sku_membranas_2"
+          },
+          {
+            "id": "cat_2_3",
+            "label": "Entonadores",
+            "value": "entonadores",
+            "nextQuestionId": "sku_entonadores_2"
+          },
+          {
+            "id": "cat_2_4",
+            "label": "Combos",
+            "value": "combos",
+            "nextQuestionId": "sku_combos_2"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_blancos_2",
+        "key": "sku_blancos_2",
+        "prompt": "Elegí el producto de Látex blancos.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_2_blancos_1",
+            "label": "Látex Económico 20 L",
+            "value": "LATEX-ECO-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_blancos_2",
+            "label": "Látex Económico 10 L",
+            "value": "LATEX-ECO-10",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_blancos_3",
+            "label": "Látex Premium 20 L",
+            "value": "LATEX-PREMIUM-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_blancos_4",
+            "label": "Látex Premium 10 L",
+            "value": "LATEX-PREMIUM-10",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_blancos_5",
+            "label": "Látex Lavable 20 L",
+            "value": "LATEX-LAVABLE-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_blancos_6",
+            "label": "Látex Lavable 10 L",
+            "value": "LATEX-LAVABLE-10",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_blancos_7",
+            "label": "Látex Superior 20 L",
+            "value": "LATEX-SUPERIOR-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_blancos_8",
+            "label": "Látex Superior 10 L",
+            "value": "LATEX-SUPERIOR-10",
+            "nextQuestionId": "cantidad_2"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_colores_2",
+        "key": "sku_colores_2",
+        "prompt": "Elegí el producto de Látex color.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_2_colores_1",
+            "label": "Látex Color 20 L",
+            "value": "LATEX-COLOR-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_colores_2",
+            "label": "Látex Color 10 L",
+            "value": "LATEX-COLOR-10",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_colores_3",
+            "label": "Látex Color 4 L",
+            "value": "LATEX-COLOR-4",
+            "nextQuestionId": "cantidad_2"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_membranas_2",
+        "key": "sku_membranas_2",
+        "prompt": "Elegí el producto de Membranas.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_2_membranas_1",
+            "label": "Membrana Líquida 20 L",
+            "value": "MEM-LIQ-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_membranas_2",
+            "label": "Membrana Líquida 10 L",
+            "value": "MEM-LIQ-10",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_membranas_3",
+            "label": "Membrana en Pasta 20 L",
+            "value": "MEM-PASTA-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_membranas_4",
+            "label": "Membrana en Pasta 10 L",
+            "value": "MEM-PASTA-10",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_membranas_5",
+            "label": "Mem. Poliuretánica 20 L",
+            "value": "MEM-POLI-20",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_membranas_6",
+            "label": "Membrana de Caucho 20 L",
+            "value": "MEM-CAUCHO-20",
+            "nextQuestionId": "cantidad_2"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_entonadores_2",
+        "key": "sku_entonadores_2",
+        "prompt": "Elegí el producto de Entonadores.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_2_entonadores_1",
+            "label": "Entonador Unidad",
+            "value": "ENTONADOR",
+            "nextQuestionId": "cantidad_2"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_combos_2",
+        "key": "sku_combos_2",
+        "prompt": "Elegí el producto de Combos.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_2_combos_1",
+            "label": "Eco + rodillo",
+            "value": "COMBO-ECO-RODILLO",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_2",
+            "label": "Eco + rodillo + enduido",
+            "value": "COMBO-ECO-RODILLO-ENDUIDO",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_3",
+            "label": "Eco completo",
+            "value": "COMBO-ECO-COMPLETO",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_4",
+            "label": "Premium + kit",
+            "value": "COMBO-PREMIUM",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_5",
+            "label": "Lavable + kit",
+            "value": "COMBO-LAVABLE",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_6",
+            "label": "Superior + kit",
+            "value": "COMBO-SUPERIOR",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_7",
+            "label": "Mem. líquida + kit",
+            "value": "COMBO-MEM-LIQ",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_8",
+            "label": "Mem. pasta + kit",
+            "value": "COMBO-MEM-PASTA",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_9",
+            "label": "Mem. poli + kit",
+            "value": "COMBO-MEM-POLI",
+            "nextQuestionId": "cantidad_2"
+          },
+          {
+            "id": "sku_2_combos_10",
+            "label": "Mem. caucho + rodillo",
+            "value": "COMBO-MEM-CAUCHO",
+            "nextQuestionId": "cantidad_2"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "cantidad_2",
+        "key": "cantidad_2",
+        "prompt": "¿Cuántas unidades del producto 2 necesitás?",
+        "type": "number",
+        "required": true,
+        "invalidMessage": null,
+        "options": [],
+        "validation": {
+          "min": 1,
+          "max": 10000
+        },
+        "branches": [],
+        "nextQuestionId": "agregar_2"
+      },
+      {
+        "id": "agregar_2",
+        "key": "agregar_2",
+        "prompt": "¿Querés agregar otro producto?",
+        "type": "buttons",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "si_2",
+            "label": "Sí",
+            "value": "si",
+            "nextQuestionId": "categoria_3"
+          },
+          {
+            "id": "no_2",
+            "label": "No",
+            "value": "no",
+            "nextQuestionId": "nombre_cliente"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "categoria_3",
+        "key": "categoria_3",
+        "prompt": "Producto 3: ¿qué tipo buscás?",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "cat_3_0",
+            "label": "Látex blancos",
+            "value": "blancos",
+            "nextQuestionId": "sku_blancos_3"
+          },
+          {
+            "id": "cat_3_1",
+            "label": "Látex color",
+            "value": "colores",
+            "nextQuestionId": "sku_colores_3"
+          },
+          {
+            "id": "cat_3_2",
+            "label": "Membranas",
+            "value": "membranas",
+            "nextQuestionId": "sku_membranas_3"
+          },
+          {
+            "id": "cat_3_3",
+            "label": "Entonadores",
+            "value": "entonadores",
+            "nextQuestionId": "sku_entonadores_3"
+          },
+          {
+            "id": "cat_3_4",
+            "label": "Combos",
+            "value": "combos",
+            "nextQuestionId": "sku_combos_3"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_blancos_3",
+        "key": "sku_blancos_3",
+        "prompt": "Elegí el producto de Látex blancos.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_3_blancos_1",
+            "label": "Látex Económico 20 L",
+            "value": "LATEX-ECO-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_blancos_2",
+            "label": "Látex Económico 10 L",
+            "value": "LATEX-ECO-10",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_blancos_3",
+            "label": "Látex Premium 20 L",
+            "value": "LATEX-PREMIUM-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_blancos_4",
+            "label": "Látex Premium 10 L",
+            "value": "LATEX-PREMIUM-10",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_blancos_5",
+            "label": "Látex Lavable 20 L",
+            "value": "LATEX-LAVABLE-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_blancos_6",
+            "label": "Látex Lavable 10 L",
+            "value": "LATEX-LAVABLE-10",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_blancos_7",
+            "label": "Látex Superior 20 L",
+            "value": "LATEX-SUPERIOR-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_blancos_8",
+            "label": "Látex Superior 10 L",
+            "value": "LATEX-SUPERIOR-10",
+            "nextQuestionId": "cantidad_3"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_colores_3",
+        "key": "sku_colores_3",
+        "prompt": "Elegí el producto de Látex color.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_3_colores_1",
+            "label": "Látex Color 20 L",
+            "value": "LATEX-COLOR-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_colores_2",
+            "label": "Látex Color 10 L",
+            "value": "LATEX-COLOR-10",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_colores_3",
+            "label": "Látex Color 4 L",
+            "value": "LATEX-COLOR-4",
+            "nextQuestionId": "cantidad_3"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_membranas_3",
+        "key": "sku_membranas_3",
+        "prompt": "Elegí el producto de Membranas.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_3_membranas_1",
+            "label": "Membrana Líquida 20 L",
+            "value": "MEM-LIQ-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_membranas_2",
+            "label": "Membrana Líquida 10 L",
+            "value": "MEM-LIQ-10",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_membranas_3",
+            "label": "Membrana en Pasta 20 L",
+            "value": "MEM-PASTA-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_membranas_4",
+            "label": "Membrana en Pasta 10 L",
+            "value": "MEM-PASTA-10",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_membranas_5",
+            "label": "Mem. Poliuretánica 20 L",
+            "value": "MEM-POLI-20",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_membranas_6",
+            "label": "Membrana de Caucho 20 L",
+            "value": "MEM-CAUCHO-20",
+            "nextQuestionId": "cantidad_3"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_entonadores_3",
+        "key": "sku_entonadores_3",
+        "prompt": "Elegí el producto de Entonadores.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_3_entonadores_1",
+            "label": "Entonador Unidad",
+            "value": "ENTONADOR",
+            "nextQuestionId": "cantidad_3"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "sku_combos_3",
+        "key": "sku_combos_3",
+        "prompt": "Elegí el producto de Combos.",
+        "type": "list",
+        "required": true,
+        "invalidMessage": null,
+        "options": [
+          {
+            "id": "sku_3_combos_1",
+            "label": "Eco + rodillo",
+            "value": "COMBO-ECO-RODILLO",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_2",
+            "label": "Eco + rodillo + enduido",
+            "value": "COMBO-ECO-RODILLO-ENDUIDO",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_3",
+            "label": "Eco completo",
+            "value": "COMBO-ECO-COMPLETO",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_4",
+            "label": "Premium + kit",
+            "value": "COMBO-PREMIUM",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_5",
+            "label": "Lavable + kit",
+            "value": "COMBO-LAVABLE",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_6",
+            "label": "Superior + kit",
+            "value": "COMBO-SUPERIOR",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_7",
+            "label": "Mem. líquida + kit",
+            "value": "COMBO-MEM-LIQ",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_8",
+            "label": "Mem. pasta + kit",
+            "value": "COMBO-MEM-PASTA",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_9",
+            "label": "Mem. poli + kit",
+            "value": "COMBO-MEM-POLI",
+            "nextQuestionId": "cantidad_3"
+          },
+          {
+            "id": "sku_3_combos_10",
+            "label": "Mem. caucho + rodillo",
+            "value": "COMBO-MEM-CAUCHO",
+            "nextQuestionId": "cantidad_3"
+          }
+        ],
+        "validation": {},
+        "branches": [],
+        "nextQuestionId": null
+      },
+      {
+        "id": "cantidad_3",
+        "key": "cantidad_3",
+        "prompt": "¿Cuántas unidades del producto 3 necesitás?",
+        "type": "number",
+        "required": true,
+        "invalidMessage": null,
+        "options": [],
+        "validation": {
+          "min": 1,
+          "max": 10000
+        },
+        "branches": [],
+        "nextQuestionId": "nombre_cliente"
+      },
+      {
+        "id": "nombre_cliente",
+        "key": "nombre_cliente",
+        "prompt": "¿A nombre de quién preparamos la solicitud?",
+        "type": "text",
+        "required": true,
+        "invalidMessage": null,
+        "options": [],
+        "validation": {
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "branches": [],
+        "nextQuestionId": "localidad"
+      },
+      {
+        "id": "localidad",
+        "key": "localidad",
+        "prompt": "¿En qué localidad necesitás recibir o retirar?",
+        "type": "text",
+        "required": true,
+        "invalidMessage": null,
+        "options": [],
+        "validation": {
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "branches": [],
+        "nextQuestionId": "color_observaciones"
+      },
+      {
+        "id": "color_observaciones",
+        "key": "color_observaciones",
+        "prompt": "Si elegiste látex color o entonador, indicá el color. ¿Alguna otra aclaración?",
+        "type": "text",
+        "required": true,
+        "invalidMessage": null,
+        "options": [],
+        "validation": {
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "branches": [],
+        "nextQuestionId": null
+      }
+    ]
+  },
+  "skuMapping": [
+    {
+      "sourceSku": "HOG-LAT-ECO-20",
+      "targetSku": "LATEX-ECO-20",
+      "name": "Látex Económico",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-LAT-ECO-10",
+      "targetSku": "LATEX-ECO-10",
+      "name": "Látex Económico",
+      "presentation": "10 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-LAT-PRE-20",
+      "targetSku": "LATEX-PREMIUM-20",
+      "name": "Látex Premium",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-LAT-PRE-10",
+      "targetSku": "LATEX-PREMIUM-10",
+      "name": "Látex Premium",
+      "presentation": "10 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-LAT-LAV-20",
+      "targetSku": "LATEX-LAVABLE-20",
+      "name": "Látex Lavable",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-LAT-LAV-10",
+      "targetSku": "LATEX-LAVABLE-10",
+      "name": "Látex Lavable",
+      "presentation": "10 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-LAT-SUP-20",
+      "targetSku": "LATEX-SUPERIOR-20",
+      "name": "Látex Superior",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-LAT-SUP-10",
+      "targetSku": "LATEX-SUPERIOR-10",
+      "name": "Látex Superior",
+      "presentation": "10 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-MEM-LIQ-20",
+      "targetSku": "MEM-LIQ-20",
+      "name": "Membrana Líquida",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-MEM-LIQ-10",
+      "targetSku": "MEM-LIQ-10",
+      "name": "Membrana Líquida",
+      "presentation": "10 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-MEM-PAS-20",
+      "targetSku": "MEM-PASTA-20",
+      "name": "Membrana en Pasta",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-MEM-PAS-10",
+      "targetSku": "MEM-PASTA-10",
+      "name": "Membrana en Pasta",
+      "presentation": "10 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-MEM-POL-20",
+      "targetSku": "MEM-POLI-20",
+      "name": "Membrana Poliuretánica",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-MEM-CAU-20",
+      "targetSku": "MEM-CAUCHO-20",
+      "name": "Membrana de Caucho",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-COL-20",
+      "targetSku": "LATEX-COLOR-20",
+      "name": "Látex Color",
+      "presentation": "20 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-COL-10",
+      "targetSku": "LATEX-COLOR-10",
+      "name": "Látex Color",
+      "presentation": "10 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-COL-4",
+      "targetSku": "LATEX-COLOR-4",
+      "name": "Látex Color",
+      "presentation": "4 L",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-ENT-UNI",
+      "targetSku": "ENTONADOR",
+      "name": "Entonador",
+      "presentation": "Unidad",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-ECO-ROL",
+      "targetSku": "COMBO-ECO-RODILLO",
+      "name": "Combo Látex Eco y rodillo",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-ECO-ROL-END",
+      "targetSku": "COMBO-ECO-RODILLO-ENDUIDO",
+      "name": "Combo Látex Eco, rodillo y enduido",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-ECO-ROL-END-SEL",
+      "targetSku": "COMBO-ECO-COMPLETO",
+      "name": "Combo Látex Eco, rodillo, enduido y sellador",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-PRE-ROL-END",
+      "targetSku": "COMBO-PREMIUM",
+      "name": "Combo Látex Premium, rodillo y enduido",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-LAV-ROL-END",
+      "targetSku": "COMBO-LAVABLE",
+      "name": "Combo Látex Lavable, rodillo y enduido",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-POL-ROL-VEN",
+      "targetSku": "COMBO-MEM-POLI",
+      "name": "Combo Membrana Poliuretánica, rodillo y venda",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-CAU-ROL",
+      "targetSku": "COMBO-MEM-CAUCHO",
+      "name": "Combo Membrana de Caucho y rodillo",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-LIQ-ROL-VEN",
+      "targetSku": "COMBO-MEM-LIQ",
+      "name": "Combo Membrana Líquida, rodillo y venda",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-PAS-ROL-VEN",
+      "targetSku": "COMBO-MEM-PASTA",
+      "name": "Combo Membrana en Pasta, rodillo y venda",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    },
+    {
+      "sourceSku": "HOG-CMB-SUP-ROL-END",
+      "targetSku": "COMBO-SUPERIOR",
+      "name": "Combo Látex Superior, rodillo y enduido",
+      "presentation": "Combo",
+      "variant": "",
+      "matchedBy": "normalized_name+presentation+variant"
+    }
+  ],
+  "warnings": [],
+  "target": {
+    "flowId": "7FR9mJIlSefYsNpY2m0k",
+    "flowName": "Hogarcril Córdoba 2026 - Asistente comercial",
+    "catalogId": "aDOwlvPLnav16WlqJxhN",
+    "catalogName": "Hogarcril minorista Córdoba 2026",
+    "expectedRevision": 1,
+    "statusObserved": "draft",
+    "runtimeEnabledObserved": false,
+    "businessPhoneIdObserved": null
+  },
+  "enabled": false
+}

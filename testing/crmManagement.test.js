@@ -4,6 +4,10 @@ import {
   authenticateCrmRequest,
   buildInboundCrmPatch,
   crmInternals,
+  takeChatbotConversation,
+  sendCentralHumanMessage,
+  processPendingMetaConversions,
+  retryMetaPurchaseConversion,
 } from "../lib/crmManagement.js";
 
 test("la API CRM rechaza requests sin Firebase ID token", async () => {
@@ -39,6 +43,15 @@ test("parsea smb_message_echoes con teléfono y timestamp reales", () => {
   assert.equal(echo.messageId, "wamid.TEST");
   assert.equal(echo.text, "Respuesta");
   assert.equal(echo.occurredAt.getTime(), 1788883200000);
+});
+
+test("acepta smb_message_echoes con BSUID cuando Meta omite el teléfono", () => {
+  const echo = crmInternals.parseSmbMessageEcho(
+    { metadata: { phone_number_id: "123456789" } },
+    { id: "wamid.BSUID", to_user_id: "US.13491208655302741918", timestamp: "1788883200", type: "text" }
+  );
+  assert.equal(echo.phone, "");
+  assert.equal(echo.userId, "US.13491208655302741918");
 });
 
 test("rechaza ecos incompletos y calcula mediana", () => {
@@ -183,4 +196,37 @@ test("un vendedor no puede leer ni gestionar una conversación asignada a otro",
   assert.equal(crmInternals.canManageConversation(sellerA, conversation), true);
   assert.equal(crmInternals.canReadConversation(sellerB, conversation, new Set(["123"])), false);
   assert.equal(crmInternals.canManageConversation(sellerB, conversation), false);
+});
+
+
+test("solo vendedores autenticados pueden ejecutar atención humana del chat central", () => {
+  const can = crmInternals.canPerformHumanChatAction;
+  assert.equal(can({ uid: "admin-1", email: "admin@example.com", isAdmin: true, role: "admin" }), false);
+  assert.equal(can({ uid: "admin-1", email: "admin@example.com", isAdmin: false, role: "admin" }), false);
+  assert.equal(can({ uid: "seller-1", email: "seller@example.com", isAdmin: false, role: "seller" }), true);
+  assert.equal(can({ uid: "driver-1", email: "driver@example.com", isAdmin: false, role: "repartidor" }), false);
+  assert.equal(can({ uid: "seller-1", email: "seller@example.com", isAdmin: false }), true);
+  assert.equal(can({ uid: "seller-1", isAdmin: false, role: "seller" }), false);
+  assert.equal(can(null), false);
+});
+
+test("resuelve repartidor sin modificar la precedencia de administrador o vendedor", () => {
+  const resolve = crmInternals.resolveCrmRole;
+  assert.equal(resolve({ isAdmin: true, claimRole: "repartidor", profileRole: "repartidor" }), "admin");
+  assert.equal(resolve({ isAdmin: false, claimRole: "repartidor", profileRole: "seller" }), "repartidor");
+  assert.equal(resolve({ isAdmin: false, claimRole: "", profileRole: "repartidor" }), "seller");
+  assert.equal(resolve({ isAdmin: false, claimRole: "seller", profileRole: "seller" }), "seller");
+});
+
+
+test("el backend rechaza takeover y envío central del administrador antes de acceder a Firestore o Meta", async () => {
+  const admin = { uid: "admin-1", email: "admin@example.com", isAdmin: true, role: "admin" };
+  await assert.rejects(takeChatbotConversation(admin, { conversationId: "c1" }), (error) => error?.statusCode === 403);
+  await assert.rejects(sendCentralHumanMessage(admin, { conversationId: "c1", text: "Hola", requestId: "abcd1234efgh5678" }), (error) => error?.statusCode === 403);
+});
+
+test("solo el administrador puede operar reintentos de Conversiones Meta", async () => {
+  const seller = { uid: "seller-1", email: "seller@example.com", isAdmin: false, role: "seller" };
+  await assert.rejects(retryMetaPurchaseConversion(seller, { conversationId: "c1" }), (error) => error?.statusCode === 403);
+  await assert.rejects(processPendingMetaConversions(seller, { limit: 10 }), (error) => error?.statusCode === 403);
 });

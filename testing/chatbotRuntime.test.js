@@ -334,6 +334,35 @@ test("el remitente rechaza mensajes libres fuera de la ventana de 24 horas", asy
   assert.equal(fetchCalls, 0);
 });
 
+test("el remitente prioriza la versión Graph exclusiva del chatbot", async () => {
+  let requestedUrl = "";
+  const sender = createChatbotSender({
+    fetchImpl: async (url) => {
+      requestedUrl = url;
+      return { ok: true, status: 200, json: async () => ({ messages: [{ id: "wamid.test" }] }) };
+    },
+    now: () => 200_000_000,
+    env: {
+      CHATBOT_RUNTIME_ENABLED: "true",
+      CHATBOT_SEND_ENABLED: "true",
+      CHATBOT_ALLOWED_PHONE_IDS: "phone_1",
+      CHATBOT_META_TOKENS_JSON: JSON.stringify({ phone_1: "secret" }),
+      CHATBOT_META_GRAPH_API_VERSION: "v23.0",
+      META_GRAPH_API_VERSION: "v27.0",
+    },
+  });
+
+  const result = await sender.send({
+    phoneId: "phone_1",
+    recipient: "+5491111111111",
+    intent: { type: "text", body: "Hola" },
+    lastCustomerMessageAtMs: 199_999_999,
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(requestedUrl, "https://graph.facebook.com/v23.0/phone_1/messages");
+});
+
 test("construye payloads permitidos sin exponer tokens", () => {
   const payload = buildChatbotGraphPayload({ type: "buttons", body: "Elegí", options: [
     { id: "one", label: "Uno", value: "1" },
