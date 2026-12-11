@@ -97,7 +97,7 @@ test("no guarda la conexión si Meta no confirma la suscripción a webhooks", as
   assert.equal(unconfirmed.calls.some((item) => item[0] === "saveConnection"), false);
 });
 
-test("confirma por lectura que la app quedó suscripta al WABA", async () => {
+test("confirma por lectura el formato directo de subscribed_apps", async () => {
   const requests = [];
   const metaClient = coexistenceInternals.createMetaClient({
     env,
@@ -114,7 +114,43 @@ test("confirma por lectura que la app quedó suscripta al WABA", async () => {
   const result = await metaClient.subscribe({ token: "ephemeral-token", wabaId: "11111111" });
   assert.deepEqual(result, { success: true, confirmed: true });
   assert.deepEqual(requests.map((item) => item.method), ["POST", "GET"]);
-  assert.match(requests[1].url, /subscribed_apps\?fields=id&limit=100$/);
+  assert.match(requests[1].url, /subscribed_apps\?limit=100$/);
+  assert.doesNotMatch(requests[1].url, /fields=/);
+});
+
+test("confirma por lectura el formato anidado de subscribed_apps", async () => {
+  const metaClient = coexistenceInternals.createMetaClient({
+    env,
+    fetchImpl: async (_url, options = {}) => ({
+      ok: true,
+      json: async () => options.method === "POST"
+        ? { success: true }
+        : { data: [{ whatsapp_business_api_data: { id: env.META_APP_ID } }] },
+    }),
+  });
+  const result = await metaClient.subscribe({ token: "ephemeral-token", wabaId: "11111111" });
+  assert.deepEqual(result, { success: true, confirmed: true });
+});
+
+test("rechaza subscribed_apps cuando el ID pertenece a otra aplicación", async () => {
+  const metaClient = coexistenceInternals.createMetaClient({
+    env,
+    fetchImpl: async (_url, options = {}) => ({
+      ok: true,
+      json: async () => options.method === "POST"
+        ? { success: true }
+        : {
+            data: [
+              { id: "99999999" },
+              { whatsapp_business_api_data: { id: "88888888" } },
+            ],
+          },
+    }),
+  });
+  await assert.rejects(
+    metaClient.subscribe({ token: "ephemeral-token", wabaId: "11111111" }),
+    (error) => error.code === "WEBHOOK_SUBSCRIPTION_UNCONFIRMED"
+  );
 });
 
 test("la baja queda pendiente de la acción oficial en WhatsApp Business", async () => {
