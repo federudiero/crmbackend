@@ -8,6 +8,7 @@ import {
   resolveConversationContext,
 } from "../lib/conversationScope.js";
 import { sendEmail } from "../lib/email.js";
+import { randomUUID } from "node:crypto";
 import {
   buildInboundCrmPatch,
   buildInboundEvent,
@@ -443,6 +444,66 @@ async function saveToStorageAndSign(convId, waMessageId, mime, buf) {
   return { path, url };
 }
 
+// Diagnóstico temporal: únicamente metadatos técnicos, nunca contenido ni credenciales.
+const DIAG_EVENT_FIELDS = new Set(["messages", "smb_message_echoes", "history", "smb_app_state_sync", "account_update", "message_template_status_update", "phone_number_quality_update", "phone_number_name_update"]);
+function diagnosticId(value) {
+  const id = String(value ?? "").trim();
+  return /^\d{8,25}$/.test(id) ? id : null;
+}
+function diagnosticField(value) {
+  return DIAG_EVENT_FIELDS.has(value) ? value : "other";
+}
+function diagnosticError(error) {
+  const code = error?.code;
+  const knownCodes = new Set(["permission-denied", "failed-precondition", "unavailable", "deadline-exceeded", "resource-exhausted", "invalid-argument", "not-found", "already-exists", "aborted", "unauthenticated", "internal", "cancelled", "ECONNRESET", "ETIMEDOUT", "ENOTFOUND", "ERR_MODULE_NOT_FOUND"]);
+  const numericCode = (typeof code === "number" || typeof code === "string") && /^\d{1,3}$/.test(String(code));
+  return {
+    errorName: ["Error", "TypeError", "SyntaxError", "RangeError", "FirebaseError", "GoogleError", "AbortError"].includes(error?.name) ? error.name : "OtherError",
+    errorCode: numericCode || knownCodes.has(code) ? String(code) : null,
+  };
+}
+function diagnosticChanges(body, env = process.env) {
+  const allowed = new Set(String(env.CHATBOT_ALLOWED_PHONE_IDS || "").split(",").map((id) => id.trim()).filter(Boolean));
+  const central = String(env.CRM_CENTRAL_PHONE_ID || "").trim();
+  const entries = Array.isArray(body?.entry) ? body.entry : [];
+  return entries.flatMap((entry) =>
+    (Array.isArray(entry?.changes) ? entry.changes : []).map((change) => {
+      const value = change?.value || {};
+      const phoneId = String(value?.metadata?.phone_number_id || "").trim();
+      return {
+        field: diagnosticField(change?.field),
+        wabaId: diagnosticId(entry?.id),
+        phoneId: diagnosticId(phoneId),
+        hasEchoPhoneId: Array.isArray(value.message_echoes) && value.message_echoes.some((echo) => Boolean(diagnosticId(echo?.phone_number_id))),
+        incoming: Array.isArray(value.messages) ? value.messages.length : 0,
+        echoes: Array.isArray(value.message_echoes) ? value.message_echoes.length : 0,
+        statuses: Array.isArray(value.statuses) ? value.statuses.length : 0,
+        central: Boolean(central && phoneId === central),
+        chatbotAllowed: allowed.has(phoneId),
+      };
+    })
+  );
+}
+function createWebhookTrace(requestId) {
+  let lines = 0;
+  let suppressed = 0;
+  const always = new Set(["request_received", "signature_rejected", "secret_missing", "body_missing", "body_too_large", "batch_received", "statistics_completed", "chatbot_failed", "request_completed", "request_failed"]);
+  return (event, data = {}) => {
+    try {
+      if (lines >= 100 && !always.has(event)) { suppressed += 1; return; }
+      lines += 1;
+      // Los llamadores entregan solo contadores, booleanos, estados y IDs empresariales.
+      const line = "[WA_DIAG] " + JSON.stringify({ requestId, event, ...data, ...((event === "request_completed" || event === "request_failed") ? { suppressed } : {}) });
+      if (event === "request_failed" || event === "chatbot_failed" || event === "secret_missing") console.error(line);
+      else if (event === "signature_rejected" || event === "body_missing" || event === "body_too_large") console.warn(line);
+      else console.info(line);
+    } catch {
+      // La instrumentación nunca altera el resultado del procesamiento.
+    }
+  };
+}
+export const waWebhookDiagnosticsInternals = Object.freeze({ diagnosticChanges, diagnosticError });
+
 export default async function handler(req, res) {
   cors(res);
 
@@ -460,37 +521,70 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).send("Method Not Allowed");
 
+  const trace = createWebhookTrace(randomUUID());
+  let stage = "signature";
+  trace("request_received", { hasSignature: Boolean(req.headers?.["x-hub-signature-256"]), hasRawBody: Boolean(req.rawBody), bodyType: typeof req.body });
   try {
     // Rechaza payloads sin firma válida. Solo se puede comprobar si conservamos bytes originales.
     const { createHmac, timingSafeEqual } = await import('node:crypto');
     const secret = process.env.META_APP_SECRET;
-    if (!secret) return res.status(503).send('Meta app secret no configurado');
+    if (!secret) { trace('secret_missing', { httpStatus: 503 }); return res.status(503).send('Meta app secret no configurado'); }
     const sig = String(req.headers['x-hub-signature-256'] || '');
     const raw = req.rawBody ? Buffer.from(req.rawBody) : (typeof req.body === 'string' ? Buffer.from(req.body) : Buffer.concat(await (async () => { const parts = []; for await (const chunk of req) parts.push(Buffer.from(chunk)); return parts; })()));
-    if (!raw) return res.status(503).send('Raw webhook body required to verify signature');
-    if (raw.length > 1024 * 1024) return res.status(413).send('Webhook body too large');
+    if (!raw) { trace('body_missing', { httpStatus: 503 }); return res.status(503).send('Raw webhook body required to verify signature'); }
+    trace('raw_body_read', { bytes: raw.length });
+    if (raw.length > 1024 * 1024) { trace('body_too_large', { httpStatus: 413 }); return res.status(413).send('Webhook body too large'); }
     const provided = sig.startsWith('sha256=') ? sig.slice(7) : '';
     const expected = createHmac('sha256', secret).update(raw).digest('hex');
     if (!/^[0-9a-f]{64}$/i.test(provided) || !timingSafeEqual(Buffer.from(provided, 'hex'), Buffer.from(expected, 'hex'))) {
+      trace('signature_rejected', { httpStatus: 403, emptyBody: raw.length === 0, signaturePresent: Boolean(sig) });
       return res.status(403).send('Invalid Meta signature');
     }
+    stage = "parse";
     const body = JSON.parse(raw.toString('utf8'));
+    const batch = diagnosticChanges(body);
+    trace("batch_received", {
+      signatureValid: true,
+      entryCount: Array.isArray(body?.entry) ? body.entry.length : 0,
+      changeCount: batch.length,
+      incoming: batch.reduce((sum, item) => sum + item.incoming, 0),
+      echoes: batch.reduce((sum, item) => sum + item.echoes, 0),
+      statuses: batch.reduce((sum, item) => sum + item.statuses, 0),
+      centralConfigured: Boolean(diagnosticId(process.env.CRM_CENTRAL_PHONE_ID)),
+      chatbotAllowedCount: batch.filter((item) => item.chatbotAllowed).length,
+    });
+    for (const item of batch) trace("change_received", item);
+    stage = "statistics";
+    trace("statistics_started");
     const { processStatisticsOnly } = await import('../lib/waStatisticsOnly.js');
-    await processStatisticsOnly(body);
+    const statistics = await processStatisticsOnly(body, { trace });
+    trace("statistics_completed", {
+      inboundIterations: statistics.incoming,
+      echoIterations: statistics.echoes,
+      unidentified: statistics.unidentified,
+      lifecycle: statistics.lifecycle,
+    });
+    stage = "chatbot";
     try {
       // El filtro aplica exclusivamente a la copia entregada al chatbot. El body
       // completo ya fue procesado por estadísticas y conserva los demás canales.
       const { filterChatbotWebhook } = await import('../lib/chatbotWebhookFilter.js');
       const chatbotBody = filterChatbotWebhook(body, process.env.CHATBOT_ALLOWED_PHONE_IDS);
+      const selectedChanges = chatbotBody.entry.reduce((sum, entry) => sum + entry.changes.length, 0);
+      trace("chatbot_route", { selectedChanges, excludedChanges: batch.length - selectedChanges });
       if (chatbotBody.entry.length > 0) {
         const { processChatbotWebhook } = await import('../lib/chatbotRuntime.js');
-        await processChatbotWebhook(chatbotBody);
+        const chatbotResult = await processChatbotWebhook(chatbotBody);
+        trace("chatbot_completed", { processed: chatbotResult?.processed ?? 0, results: Array.isArray(chatbotResult?.results) ? chatbotResult.results.length : 0 });
+      } else {
+        trace("chatbot_skipped", { reason: "NO_ALLOWED_PHONE" });
       }
     } catch (chatbotError) {
       // El runtime está aislado de estadísticas: un fallo nunca fuerza reintentos
       // del webhook ni duplica atribución comercial.
-      console.error('[waWebhook] chatbot runtime error:', chatbotError?.message || chatbotError);
+      trace("chatbot_failed", diagnosticError(chatbotError));
     }
+    trace("request_completed", { httpStatus: 200 });
     return res.status(200).send('EVENT_RECEIVED');
 
     const changes = (Array.isArray(body?.entry) ? body.entry : []).flatMap((entry) =>
@@ -1365,7 +1459,8 @@ export default async function handler(req, res) {
 
     return res.status(200).send("EVENT_RECEIVED");
   } catch (e) {
-    console.error("waWebhook error:", e);
+    // Se conserva el ACK actual durante el diagnóstico, sin cambiar reintentos en producción.
+    trace("request_failed", { stage, httpStatus: 200, acknowledgedDespiteError: true, ...diagnosticError(e) });
     return res.status(200).send("EVENT_RECEIVED");
   }
 }
