@@ -502,7 +502,36 @@ function createWebhookTrace(requestId) {
     }
   };
 }
-export const waWebhookDiagnosticsInternals = Object.freeze({ diagnosticChanges, diagnosticError });
+const MAX_WEBHOOK_BYTES = 1024 * 1024;
+function isRawBody(value) {
+  return Buffer.isBuffer(value) || typeof value === "string" || value instanceof Uint8Array;
+}
+
+async function readWebhookRawBody(req) {
+  if (isRawBody(req.rawBody)) return { raw: Buffer.from(req.rawBody), source: "rawBody" };
+  // No acceder a req.body antes de leer el stream: algunos runtimes lo parsean de forma diferida.
+  if (typeof req[Symbol.asyncIterator] === "function") {
+    const chunks = [];
+    let bytes = 0;
+    for await (const chunk of req) {
+      const buffer = Buffer.from(chunk);
+      bytes += buffer.length;
+      if (bytes > MAX_WEBHOOK_BYTES) return { tooLarge: true, source: "stream" };
+      chunks.push(buffer);
+    }
+    if (bytes > 0) return { raw: Buffer.concat(chunks, bytes), source: "stream" };
+  }
+  // Compatibilidad solo con bytes/texto. Nunca reconstruir JSON desde un objeto parseado.
+  const body = req.body;
+  if (isRawBody(body)) return { raw: Buffer.from(body), source: "body_bytes" };
+  return { raw: null, source: "unavailable" };
+}
+function safeContentLength(value) {
+  if (typeof value !== "string" || !/^\d{1,10}$/.test(value)) return null;
+  return Number(value);
+}
+
+export const waWebhookDiagnosticsInternals = Object.freeze({ diagnosticChanges, diagnosticError, readWebhookRawBody });
 
 export default async function handler(req, res) {
   cors(res);
@@ -523,23 +552,44 @@ export default async function handler(req, res) {
 
   const trace = createWebhookTrace(randomUUID());
   let stage = "signature";
-  trace("request_received", { hasSignature: Boolean(req.headers?.["x-hub-signature-256"]), hasRawBody: Boolean(req.rawBody), bodyType: typeof req.body });
+  trace("request_received", {
+    hasSignature: Boolean(req.headers?.["x-hub-signature-256"]),
+    hasRawBody: Boolean(req.rawBody),
+    hasStream: typeof req[Symbol.asyncIterator] === "function",
+    contentLength: safeContentLength(req.headers?.["content-length"]),
+  });
   try {
     // Rechaza payloads sin firma válida. Solo se puede comprobar si conservamos bytes originales.
     const { createHmac, timingSafeEqual } = await import('node:crypto');
-    const secret = process.env.META_APP_SECRET;
+    // Misma normalización que Embedded Signup. Un App Secret de Meta no contiene espacios.
+    const configuredSecret = String(process.env.META_APP_SECRET || "");
+    const secret = configuredSecret.trim();
     if (!secret) { trace('secret_missing', { httpStatus: 503 }); return res.status(503).send('Meta app secret no configurado'); }
-    const sig = String(req.headers['x-hub-signature-256'] || '');
-    const raw = req.rawBody ? Buffer.from(req.rawBody) : (typeof req.body === 'string' ? Buffer.from(req.body) : Buffer.concat(await (async () => { const parts = []; for await (const chunk of req) parts.push(Buffer.from(chunk)); return parts; })()));
-    if (!raw) { trace('body_missing', { httpStatus: 503 }); return res.status(503).send('Raw webhook body required to verify signature'); }
-    trace('raw_body_read', { bytes: raw.length });
-    if (raw.length > 1024 * 1024) { trace('body_too_large', { httpStatus: 413 }); return res.status(413).send('Webhook body too large'); }
-    const provided = sig.startsWith('sha256=') ? sig.slice(7) : '';
-    const expected = createHmac('sha256', secret).update(raw).digest('hex');
-    if (!/^[0-9a-f]{64}$/i.test(provided) || !timingSafeEqual(Buffer.from(provided, 'hex'), Buffer.from(expected, 'hex'))) {
-      trace('signature_rejected', { httpStatus: 403, emptyBody: raw.length === 0, signaturePresent: Boolean(sig) });
+    const sig = req.headers?.['x-hub-signature-256'];
+    const formatValid = typeof sig === "string" && /^sha256=[0-9a-f]{64}$/i.test(sig);
+    if (!formatValid) {
+      trace('signature_rejected', { httpStatus: 403, signaturePresent: Boolean(sig), signatureFormatValid: false, reason: "INVALID_HEADER" });
       return res.status(403).send('Invalid Meta signature');
     }
+    const { raw, source, tooLarge } = await readWebhookRawBody(req);
+    if (tooLarge || (raw && raw.length > MAX_WEBHOOK_BYTES)) {
+      trace('body_too_large', { httpStatus: 413, rawSource: source }); return res.status(413).send('Webhook body too large');
+    }
+    if (!raw || !raw.length) {
+      trace('body_missing', { httpStatus: 503, rawSource: source }); return res.status(503).send('Raw webhook body required to verify signature');
+    }
+    const declaredLength = safeContentLength(req.headers?.["content-length"]);
+    const diagnostics = { bytes: raw.length, rawSource: source, contentLength: declaredLength,
+      contentLengthMatches: declaredLength === null ? null : declaredLength === raw.length,
+      secretHadOuterWhitespace: configuredSecret !== secret, signatureFormatValid: true };
+    trace('raw_body_read', diagnostics);
+    const provided = sig.slice(7);
+    const expected = createHmac('sha256', secret).update(raw).digest('hex');
+    if (!timingSafeEqual(Buffer.from(provided, 'hex'), Buffer.from(expected, 'hex'))) {
+      trace('signature_rejected', { httpStatus: 403, signaturePresent: true, reason: "HMAC_MISMATCH", ...diagnostics });
+      return res.status(403).send('Invalid Meta signature');
+    }
+    trace("signature_verified", { rawSource: source, secretHadOuterWhitespace: configuredSecret !== secret });
     stage = "parse";
     const body = JSON.parse(raw.toString('utf8'));
     const batch = diagnosticChanges(body);
@@ -1459,7 +1509,11 @@ export default async function handler(req, res) {
 
     return res.status(200).send("EVENT_RECEIVED");
   } catch (e) {
-    // Se conserva el ACK actual durante el diagnóstico, sin cambiar reintentos en producción.
+    if (stage === "signature") {
+      trace("request_failed", { stage, httpStatus: 503, ...diagnosticError(e) });
+      return res.status(503).send("Webhook signature verification unavailable");
+    }
+    // Se conserva el ACK actual después de validar firma, sin cambiar reintentos en producción.
     trace("request_failed", { stage, httpStatus: 200, acknowledgedDespiteError: true, ...diagnosticError(e) });
     return res.status(200).send("EVENT_RECEIVED");
   }

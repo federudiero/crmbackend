@@ -164,3 +164,40 @@ test("fallo interno queda visible sin exponer el error bruto y mantiene el ACK a
   assert.equal(logs.some((x) => x.event === "chatbot_route"), false);
   assert.ok(!JSON.stringify(logs).includes(PRIVATE));
 });
+
+test("verifica el stream original con JSON no canónico y secret con salto de línea, sin tocar req.body", async (t) => {
+  overrideEnvironment(t,{META_APP_SECRET:"  "+SECRET+"\n"});
+  const logs=logCapture(t);
+  const raw=Buffer.from('{ "entry" : [ ], "object" : "whatsapp_business_account" }\n');
+  const req={
+    method:"POST",
+    headers:{"x-hub-signature-256":"sha256="+createHmac("sha256",SECRET).update(raw).digest("hex"),"content-length":String(raw.length)},
+    get body(){throw new Error("No se debe leer el cuerpo parseado");},
+    async *[Symbol.asyncIterator](){yield raw.subarray(0,10);yield raw.subarray(10);}
+  };
+  const res=makeResponse();await handler(req,res);
+  assert.equal(res.statusCode,200);
+  const verified=logs.find(x=>x.event==="signature_verified");
+  assert.equal(verified?.rawSource,"stream");
+  assert.equal(verified?.secretHadOuterWhitespace,true);
+  assert.equal(logs.find(x=>x.event==="raw_body_read")?.contentLengthMatches,true);
+  assert.ok(!JSON.stringify(logs).includes(SECRET));
+});
+test("no reconstruye el cuerpo original usando JSON.stringify del objeto ya parseado", async (t) => {
+  overrideEnvironment(t,{META_APP_SECRET:SECRET});
+  const logs=logCapture(t);
+  const body={entry:[]};
+  const req={method:"POST",headers:{"x-hub-signature-256":"sha256="+createHmac("sha256",SECRET).update(JSON.stringify(body)).digest("hex")},body};
+  const res=makeResponse();await handler(req,res);
+  assert.equal(res.statusCode,503);
+  assert.equal(logs.find(x=>x.event==="body_missing")?.rawSource,"unavailable");
+  assert.ok(!logs.some(x=>x.event==="signature_verified"));
+});
+test("un secreto distinto continúa siendo rechazado aunque el cuerpo y la cabecera sean válidos", async (t) => {
+  overrideEnvironment(t,{META_APP_SECRET:"otro-secreto"});
+  const logs=logCapture(t);
+  const res=makeResponse();await handler(signedRequest({entry:[]}),res);
+  assert.equal(res.statusCode,403);
+  assert.equal(logs.find(x=>x.event==="signature_rejected")?.reason,"HMAC_MISMATCH");
+  assert.ok(!logs.some(x=>x.event==="statistics_started"));
+});
